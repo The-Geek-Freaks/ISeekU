@@ -74,8 +74,9 @@ const TERMINAL = new Set([S.DONE, S.REJECTED, S.CANCELLED, S.ERROR]);
 /** SHA-256 of a Uint8Array as a lowercase hex string.
  *  Uses window.crypto.subtle instead of Node.js crypto (unavailable here). */
 async function sha256hex(bytes) {
-  const buf = bytes instanceof Uint8Array ? bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) : bytes;
-  const hashBuf = await window.crypto.subtle.digest('SHA-256', buf);
+  // digest() honours a view's offset and length, so no copy of the bytes is needed.
+  const view = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  const hashBuf = await window.crypto.subtle.digest('SHA-256', view);
   return Array.from(new Uint8Array(hashBuf))
     .map(b => b.toString(16).padStart(2, '0'))
     .join('');

@@ -110,8 +110,7 @@ function bytesToBase64(bytes) {
 }
 
 async function sha256hex(bytes) {
-  const buf = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
-  const h = await global.crypto.subtle.digest('SHA-256', buf);
+  const h = await global.crypto.subtle.digest('SHA-256', bytes);
   return Array.from(new Uint8Array(h)).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 

@@ -1,7 +1,7 @@
 # ISeekU — Engineering Implementation Plan
 
-> Working directory: `C:/Users/Shadow-PC/CascadeProjects/ISeekU/ISeekU`
-> Upstream: `Felix-Helleckes/ICQ` | Origin: `TheGeekFreaks/ISeekU`
+> Working directory: `<repository root>`
+> Upstream: `Felix-Helleckes/ICQ` | Origin: `The-Geek-Freaks/ISeekU`
 > Stack: React 18 · Electron 29 · Node 20 · Jest · Playwright
 
 ---

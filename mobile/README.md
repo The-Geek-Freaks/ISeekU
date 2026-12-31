@@ -14,15 +14,26 @@ native container and gives it access to device APIs.
 - `src/transport/websocket.js` implements RFC 7395 XMPP-over-WebSocket with
   the same security posture as the desktop client. All 43 tests pass.
 
-**Not done (requires the Owner's machine):**
+**Built by CI** (`.github/workflows/mobile.yml`, on `v*` tags or manual run,
+attached to the release):
+
+- `ISeekU-android.apk`, built with `assembleRelease` when the repository has a
+  signing keystore secret. Without one the workflow builds a debug-signed
+  `ISeekU-android-debug.apk` instead; it installs by sideloading but cannot go
+  to the Play Store.
+- `ISeekU-ios-unsigned.ipa`, an unsigned archive built on a macOS runner. It
+  runs in the Simulator but does not install on a normal iPhone until it is
+  signed with an Apple Developer certificate.
+
+**Not done:**
 
 - The `android/` and `ios/` native project directories are not committed.
-  `npx cap add android` generates them from the template and they contain
-  Gradle wrapper binaries and Xcode project files that belong outside the repo.
-- Producing a signed APK requires Android Studio, a JDK, and a signing
-  keystore that belongs only on the Owner's machine.
-- Producing an IPA requires Xcode, an Apple Developer account, and a signing
-  certificate.
+  `npx cap add android` generates them from the template (CI does this on
+  every build); they contain Gradle wrapper binaries and Xcode project files
+  that belong outside the repo.
+- A store-ready signed build on the Owner's machine: Android Studio, a JDK and
+  a keystore for the APK, Xcode and an Apple Developer account for a signed
+  IPA. The local steps below still apply for that.
 
 ## The bridge
 

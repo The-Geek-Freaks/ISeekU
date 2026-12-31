@@ -94,7 +94,7 @@ and the muted greens made the flower read six years too late.
 | **Peer to peer** | File transfer with no size limit, audio and video calls, direct between two ISeekU clients |
 | **Games** | Tic-Tac-Toe and Quatro against a Contact |
 | **Mobile** | Capacitor shell and an XMPP-over-WebSocket transport, over a bridge |
-| **Desktop** | Windows, macOS and Linux, signed releases |
+| **Desktop** | Windows, macOS and Linux, unsigned releases |
 
 ## Skins people made twenty years ago still load
 
@@ -207,11 +207,21 @@ on macOS, libsecret on Linux — and never travels back out of the main process.
 
 ### On Android and iOS
 
-There is no mobile build, and that is a decision rather than a gap. Electron
-does not run there, and the XMPP layer is Node code in the main process.
+Electron does not run there, and the XMPP layer is Node code in the main
+process. The mobile apps are a Capacitor shell with an XMPP-over-WebSocket
+transport, and they need a WebSocket-to-TCP bridge you run yourself (see
+[`mobile/README.md`](mobile/README.md)).
 
-You do not need one. icqr.net speaks standard XMPP, so any XMPP client reaches
-it: [Conversations](https://f-droid.org/packages/eu.siacs.conversations/) on
+The release pages carry two builds from the `Mobile` workflow, both
+experimental: `ISeekU-android.apk` and `ISeekU-ios-unsigned.ipa`. The IPA is
+unsigned, so it does not install on a normal iPhone until someone with an
+Apple Developer account re-signs it. The Android build is signed with the
+repository's key when one is configured and otherwise falls back to the debug
+certificate (then named `ISeekU-android-debug.apk`). Which of the two a given
+release carries is not stated in the workflow.
+
+You can also use a plain XMPP client. icqr.net speaks standard XMPP, so any
+client reaches it: [Conversations](https://f-droid.org/packages/eu.siacs.conversations/) on
 Android, Monal or Siskin on iOS. Add `<your UIN>@132.145.202.182` and allow the
 unencrypted connection when it asks — the warning above applies there too.
 
